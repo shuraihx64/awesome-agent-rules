@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Agent Rules — Context Engineering &amp; AI Coding Guardrails</title>
+  <meta name="description" content="A comprehensive directory of AGENTS.md specifications, IDE rule templates, multi-agent guardrails, and context-engineering architectures for AI coding assistants." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #f1f5f9;
+      --bg-code-header: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --bg-code: #161f33;
+      --bg-code-header: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span.dot {
+      color: var(--accent);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      max-width: 480px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.75rem 0.45rem 2.1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      align-self: start;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-right: 0.75rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem 0.5rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      margin-bottom: 0.15rem;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toc-list a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 1rem;
+      margin: 0.15rem 0 0.4rem;
+    }
+
+    .toc-sublist a {
+      font-size: 0.8125rem;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* Content Area */
+    .content {
+      min-width: 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hero p.lead {
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+      font-size: 1.075rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .badges img {
+      height: 22px;
+      vertical-align: middle;
+    }
+
+    /* Headings & Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin: 2.25rem 0 1rem;
+      color: var(--text);
+    }
+
+    section:first-of-type h2 {
+      margin-top: 0;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin: 1.75rem 0 0.65rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: var(--accent-hover);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+      color: var(--accent);
+    }
+
+    /* Callout Box */
+    .callout {
+      padding: 0.95rem 1.15rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    /* Lists */
+    ul.resource-list, ol.step-list {
+      padding-left: 1.35rem;
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    ul.resource-list li, ol.step-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    ul.resource-list li strong a {
+      font-weight: 650;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 650;
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.7rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    /* Code Blocks with Copy Header */
+    .code-card {
+      margin: 0.85rem 0 1.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.9rem;
+      background: var(--bg-code-header);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Search Empty State */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 1rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+      .topbar-controls {
+        max-width: 100%;
+        width: 100%;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">🤖 Awesome Agent Rules<span class="dot">.</span></a>
+      <div class="topbar-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="Filter rules, tools, specs..." aria-label="Filter page content" />
+        </div>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle color theme">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <!-- Sticky Sidebar Table of Contents -->
+    <aside class="sidebar" aria-label="Table of Contents">
+      <div class="sidebar-title">📑 Table of Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#overview">📖 Overview</a></li>
+        <li>
+          <a href="#context-engineering-architecture">📐 Context Engineering Architecture</a>
+          <ul class="toc-sublist">
+            <li><a href="#monorepo-hierarchical-precedence">Monorepo Precedence</a></li>
+            <li><a href="#single-source-of-truth">Cross-Tool Syncing</a></li>
+            <li><a href="#high-signal-vs-low-signal">High-Signal Patterns</a></li>
+          </ul>
+        </li>
+        <li><a href="#official-specifications">📜 Official Specifications &amp; Docs</a></li>
+        <li><a href="#compatibility-matrix">📊 Compatibility Matrix</a></li>
+        <li><a href="#community-directories">🌐 Community &amp; Sync Tools</a></li>
+        <li>
+          <a href="#drop-in-rule-templates">🧩 Drop-In Rule Templates</a>
+          <ul class="toc-sublist">
+            <li><a href="#template-1">1. Full-Stack TS &amp; Next.js</a></li>
+            <li><a href="#template-2">2. Python FastAPI &amp; Postgres</a></li>
+            <li><a href="#template-3">3. Embedded C/C++</a></li>
+            <li><a href="#template-4">4. Strict TDD &amp; Git Hygiene</a></li>
+            <li><a href="#template-5">5. MCP Tool Guardrails</a></li>
+            <li><a href="#template-6">6. PR &amp; Security Audit</a></li>
+            <li><a href="#template-7">7. Cursor SQL Migrations</a></li>
+            <li><a href="#template-8">8. Copilot React Rules</a></li>
+          </ul>
+        </li>
+        <li><a href="#ci-and-docsify">🚀 CI Validation &amp; Docsify</a></li>
+        <li><a href="#contributing">🤝 Contributing</a></li>
+        <li><a href="#license">📄 License</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="content" id="mainContent">
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <h1>
+          <span>🤖 Awesome Agent Rules</span>
+          <a href="https://awesome.re" target="_blank" rel="noopener noreferrer">
+            <img src="https://awesome.re/badge.svg" alt="Awesome" />
+          </a>
+        </h1>
+        <p class="lead">
+          A comprehensive directory of <code>AGENTS.md</code> specifications, IDE rule templates, multi-agent guardrails, and context-engineering architectures for AI coding assistants.
+        </p>
+        <div class="badges">
+          <a href="#compatibility-matrix"><img src="https://img.shields.io/badge/Tools-AGENTS.md_%7C_Claude_%7C_Cursor_%7C_Copilot_%7C_Continue_%7C_Cline_%7C_Zed-2563eb?style=flat-square" alt="Supported Tools" /></a>
+          <a href="#drop-in-rule-templates"><img src="https://img.shields.io/badge/Drop--In_Templates-8_Production_Configs-0969da?style=flat-square" alt="Drop-In Templates" /></a>
+          <a href="#contributing"><img src="https://img.shields.io/badge/PRs-welcome-16a34a?style=flat-square" alt="PRs Welcome" /></a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/License-CC0_1.0-64748b?style=flat-square" alt="License CC0-1.0" /></a>
+        </div>
+      </div>
+
+      <div class="no-results" id="noResults">
+        No matching sections or rules found. Try clearing your search filter.
+      </div>
+
+      <!-- 1. Overview -->
+      <section id="overview" class="searchable-section">
+        <h2>📖 Overview</h2>
+        <p>
+          Modern AI coding agents fail most often not from weak reasoning, but from <strong>missing repository context</strong>—unfamiliar build scripts, undocumented architectural boundaries, legacy database constraints, or unstated testing conventions.
+        </p>
+        <p>
+          <strong>Agent rule files</strong> (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules/*.mdc</code>, <code>.continuerules</code>, <code>.clinerules</code>) solve this by embedding deterministic, version-controlled engineering instructions directly inside your codebase. Instead of repeating prompts across chat sessions, your entire team and every autonomous agent share the same operational guardrails.
+        </p>
+      </section>
+
+      <!-- 2. Context Engineering Architecture -->
+      <section id="context-engineering-architecture" class="searchable-section">
+        <h2>📐 Context Engineering Architecture</h2>
+
+        <h3 id="monorepo-hierarchical-precedence">Monorepo Hierarchical Precedence</h3>
+        <p>
+          Avoid stuffing every frontend, backend, and infrastructure rule into a single monolithic file. Most modern coding agents resolve nested <code>AGENTS.md</code> or <code>CLAUDE.md</code> files dynamically based on the directory of the file being edited:
+        </p>
+        <div class="code-card">
+          <div class="code-header"><span>Directory Hierarchy</span></div>
+          <pre><code>monorepo-root/
+├── AGENTS.md                     # Global: package manager, Git rules, secret hygiene, CI commands
+├── apps/
+│   ├── web/
+│   │   └── AGENTS.md             # Frontend: Next.js App Router, RSC boundaries, Tailwind, a11y
+│   └── desktop/
+│       └── AGENTS.md             # Desktop: IPC security, offline SQLite/PostgreSQL sync
+└── packages/
+    ├── database/
+    │   └── AGENTS.md             # Data layer: Drizzle/Prisma/SQL migrations, index rules
+    └── shared-schemas/
+        └── AGENTS.md             # Contracts: Zod validation schemas, strict TypeScript exports</code></pre>
+        </div>
+        <div class="callout">
+          <strong>Resolution order:</strong> Global User Rules (<code>~/.claude/CLAUDE.md</code> or IDE settings) &rarr; Repository Root <code>AGENTS.md</code> &rarr; Nearest Subdirectory <code>AGENTS.md</code> &rarr; File-Glob Scoped Rules (<code>.mdc</code> / <code>.instructions.md</code>).
+        </div>
+
+        <h3 id="single-source-of-truth">Single Source of Truth (Cross-Tool Syncing)</h3>
+        <p>
+          When contributors on the same repository use different AI editors (e.g., Continue, Claude Code, Cursor, Cline, and Gemini CLI), maintaining separate rule files causes configuration drift. Keep <code>AGENTS.md</code> as your canonical source and link tool-specific filenames to it:
+        </p>
+
+        <p><strong>macOS / Linux / Git Bash (<code>scripts/sync-rules.sh</code>):</strong></p>
+        <div class="code-card">
+          <div class="code-header"><span>scripts/sync-rules.sh</span></div>
+          <pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+ln -sf AGENTS.md CLAUDE.md
+ln -sf AGENTS.md GEMINI.md
+ln -sf AGENTS.md .clinerules
+ln -sf AGENTS.md .continuerules
+ln -sf AGENTS.md .cursorrules
+echo "Synced AGENTS.md across all local agent rule targets."</code></pre>
+        </div>
+
+        <p><strong>Windows PowerShell (<code>scripts/sync-rules.ps1</code>):</strong></p>
+        <div class="code-card">
+          <div class="code-header"><span>scripts/sync-rules.ps1</span></div>
+          <pre><code>$targets = @("CLAUDE.md", "GEMINI.md", ".clinerules", ".continuerules", ".cursorrules")
+foreach ($target in $targets) {
+    Copy-Item -Path "AGENTS.md" -Destination $target -Force
+}
+Write-Host "Copied AGENTS.md to all local agent rule targets."</code></pre>
+        </div>
+
+        <h3 id="high-signal-vs-low-signal">High-Signal vs. Low-Signal Rule Patterns</h3>
+        <p>
+          Every line in a root rule file consumes context window tokens on every turn. Keep root files <strong>under 150–200 lines</strong> and optimize for verifiable constraints:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pattern Category</th>
+                <th>Low-Signal (Avoid)</th>
+                <th>High-Signal (Recommended)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Verification</strong></td>
+                <td><em>"Make sure your code works and passes tests."</em></td>
+                <td><em>"Run <code>pnpm tsc --noEmit &amp;&amp; pnpm vitest run</code> after any edit in <code>src/</code>."</em></td>
+              </tr>
+              <tr>
+                <td><strong>Code Style</strong></td>
+                <td><em>"Write clean, modular, readable functions."</em></td>
+                <td><em>"Keep functions under 40 lines; extract shared helpers into <code>src/utils/</code>."</em></td>
+              </tr>
+              <tr>
+                <td><strong>Architecture</strong></td>
+                <td><em>"Follow good separation of concerns."</em></td>
+                <td><em>"Never import <code>src/server/*</code> inside files marked with <code>'use client'</code>."</em></td>
+              </tr>
+              <tr>
+                <td><strong>Documentation</strong></td>
+                <td>Pasting 400 lines of API docs into <code>AGENTS.md</code>.</td>
+                <td><em>"Follow the error envelope defined in <code>src/lib/http-errors.ts</code>."</em></td>
+              </tr>
+              <tr>
+                <td><strong>Safety</strong></td>
+                <td><em>"Be careful with database commands."</em></td>
+                <td><em>"Never run <code>DROP</code>, <code>TRUNCATE</code>, or <code>UPDATE</code> without a <code>WHERE</code> clause via MCP."</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Official Specifications & Documentation -->
+      <section id="official-specifications" class="searchable-section">
+        <h2>📜 Official Specifications &amp; Documentation</h2>
+        <ul class="resource-list">
+          <li><strong><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md Specification</a></strong> — Open, vendor-neutral standard for repository-level agent instructions stewarded under the Linux Foundation's Agentic AI Foundation (AAIF).</li>
+          <li><strong><a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llms.txt Standard</a></strong> — Proposed convention for exposing clean, LLM-friendly Markdown documentation indexes at <code>/llms.txt</code>.</li>
+          <li><strong><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP)</a></strong> — Open protocol defining how AI models securely connect to local databases, APIs, and filesystem tools.</li>
+          <li><strong><a href="https://docs.anthropic.com/en/docs/claude-code/memory" target="_blank" rel="noopener noreferrer">Claude Code Memory (<code>CLAUDE.md</code>)</a></strong> — Official guide to hierarchical <code>CLAUDE.md</code>, local overrides (<code>CLAUDE.local.md</code>), and modular <code>.claude/rules/</code>.</li>
+          <li><strong><a href="https://docs.cursor.com/context/rules" target="_blank" rel="noopener noreferrer">Cursor Rules Documentation</a></strong> — Official specification for <code>.cursor/rules/*.mdc</code> files supporting YAML frontmatter and glob auto-attachment.</li>
+          <li><strong><a href="https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot" target="_blank" rel="noopener noreferrer">GitHub Copilot Custom Instructions</a></strong> — Documentation for <code>.github/copilot-instructions.md</code> and <code>.github/instructions/*.instructions.md</code>.</li>
+          <li><strong><a href="https://docs.continue.dev/customize/deep-dives/rules" target="_blank" rel="noopener noreferrer">Continue Rules Documentation</a></strong> — Reference for configuring <code>.continue/rules/*.md</code> and <code>.continuerules</code> in open-source IDE setups.</li>
+          <li><strong><a href="https://docs.cline.bot/features/cline-rules" target="_blank" rel="noopener noreferrer">Cline Rules Documentation</a></strong> — Official guide to <code>.clinerules</code> files and directories for autonomous coding workflows.</li>
+          <li><strong><a href="https://docs.windsurf.com/windsurf/cascade/memories" target="_blank" rel="noopener noreferrer">Windsurf Memories &amp; Rules</a></strong> — Documentation for <code>.windsurfrules</code> and workspace-scoped Cascade rules.</li>
+          <li><strong><a href="https://aider.chat/docs/usage/conventions.html" target="_blank" rel="noopener noreferrer">Aider Conventions (<code>CONVENTIONS.md</code>)</a></strong> — How to load persistent repository guidelines via <code>.aider.conf.yml</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 4. Rule File Compatibility Matrix -->
+      <section id="compatibility-matrix" class="searchable-section">
+        <h2>📊 Rule File Compatibility Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent / IDE</th>
+                <th>Global User Path</th>
+                <th>Repository Root Path</th>
+                <th>Scoped / Subdirectory Support</th>
+                <th>Metadata Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Open Standard</strong></td>
+                <td><code>~/.agents/AGENTS.md</code></td>
+                <td><code>AGENTS.md</code></td>
+                <td>Nested <code>AGENTS.md</code> per folder</td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td><code>~/.claude/CLAUDE.md</code></td>
+                <td><code>CLAUDE.md</code></td>
+                <td>Nested <code>CLAUDE.md</code> &amp; <code>.claude/rules/*.md</code></td>
+                <td>Markdown + Optional YAML</td>
+              </tr>
+              <tr>
+                <td><strong>Cursor</strong></td>
+                <td>IDE User Settings</td>
+                <td><code>.cursor/rules/*.mdc</code></td>
+                <td><code>globs: ["src/**/*.ts"]</code></td>
+                <td>Markdown + YAML Frontmatter</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Copilot</strong></td>
+                <td>Personal Instructions</td>
+                <td><code>.github/copilot-instructions.md</code></td>
+                <td><code>.github/instructions/*.instructions.md</code></td>
+                <td>Markdown + <code>applyTo</code> YAML</td>
+              </tr>
+              <tr>
+                <td><strong>Continue</strong></td>
+                <td><code>~/.continue/rules/</code></td>
+                <td><code>.continuerules</code></td>
+                <td><code>.continue/rules/*.md</code></td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Cline</strong></td>
+                <td>Global Rules Folder</td>
+                <td><code>.clinerules</code></td>
+                <td><code>.clinerules/*.md</code></td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Windsurf</strong></td>
+                <td><code>global_rules.md</code></td>
+                <td><code>.windsurfrules</code></td>
+                <td><code>.windsurf/rules/*.md</code></td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Zed</strong></td>
+                <td><code>~/.config/zed/</code></td>
+                <td><code>AGENTS.md</code> / <code>.rules</code></td>
+                <td>Nested <code>AGENTS.md</code></td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini CLI</strong></td>
+                <td><code>~/.gemini/GEMINI.md</code></td>
+                <td><code>GEMINI.md</code></td>
+                <td>Nested <code>GEMINI.md</code></td>
+                <td>Plain Markdown</td>
+              </tr>
+              <tr>
+                <td><strong>Aider</strong></td>
+                <td><code>~/.aider.conf.yml</code></td>
+                <td><code>CONVENTIONS.md</code></td>
+                <td>Configured via <code>read:</code> list</td>
+                <td>Plain Markdown</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Community Directories & Syncing Tools -->
+      <section id="community-directories" class="searchable-section">
+        <h2>🌐 Community Directories &amp; Syncing Tools</h2>
+
+        <h3>Curated Rule Collections</h3>
+        <ul class="resource-list">
+          <li><strong><a href="https://github.com/PatrickJS/awesome-cursorrules" target="_blank" rel="noopener noreferrer">PatrickJS/awesome-cursorrules</a></strong> — Extensive community repository of framework- and language-specific rules for Cursor and AI editors.</li>
+          <li><strong><a href="https://cursor.directory/" target="_blank" rel="noopener noreferrer">cursor.directory</a></strong> — Searchable web index of community system prompts, framework rule sets, and MCP server configs.</li>
+          <li><strong><a href="https://github.com/sanjeed5/awesome-cursor-rules-mdc" target="_blank" rel="noopener noreferrer">sanjeed5/awesome-cursor-rules-mdc</a></strong> — Curated library of modern <code>.mdc</code> rules leveraging YAML frontmatter and glob targeting.</li>
+          <li><strong><a href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener noreferrer">github/awesome-copilot</a></strong> — Official community collection of Copilot custom instructions, prompt files, and chat modes.</li>
+          <li><strong><a href="https://github.com/steipete/agent-rules" target="_blank" rel="noopener noreferrer">steipete/agent-rules</a></strong> — Battle-tested reusable rules and automation workflows for multi-agent software engineering.</li>
+        </ul>
+
+        <h3>Rule Syncing &amp; Linting Utilities</h3>
+        <ul class="resource-list">
+          <li><strong><a href="https://github.com/intellectronica/ruler" target="_blank" rel="noopener noreferrer">Ruler</a></strong> — CLI tool that compiles a central <code>.ruler/</code> directory into <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules/</code>, <code>.github/copilot-instructions.md</code>, and <code>.windsurfrules</code>.</li>
+          <li><strong><a href="https://github.com/dyoshikawa/rulesync" target="_blank" rel="noopener noreferrer">Rulesync</a></strong> — Node.js CLI utility for generating and synchronizing unified rule files across major AI coding editors.</li>
+          <li><strong><a href="https://github.com/botingw/rulebook-ai" target="_blank" rel="noopener noreferrer">Rulebook AI</a></strong> — Python CLI for packaging, versioning, and sharing modular rule packs and MCP configurations across teams.</li>
+          <li><strong><a href="https://github.com/sindresorhus/awesome-lint" target="_blank" rel="noopener noreferrer">awesome-lint</a></strong> — Standard linter for enforcing formatting, structure, and link conventions in Awesome repositories.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Drop-In Rule Templates -->
+      <section id="drop-in-rule-templates" class="searchable-section">
+        <h2>🧩 Drop-In Rule Templates</h2>
+
+        <h3 id="template-1">1. Full-Stack TypeScript, Next.js &amp; Tailwind (<code>AGENTS.md</code>)</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — Next.js + TypeScript</span></div>
+          <pre><code># Project Context &amp; Engineering Rules (Next.js + TypeScript)
+
+## Verification Commands
+- **Install dependencies:** `pnpm install`
+- **Development server:** `pnpm dev`
+- **Strict typecheck:** `pnpm tsc --noEmit`
+- **Lint &amp; format:** `pnpm biome check --write .`
+- **Run unit tests:** `pnpm vitest run`
+- **Run single test:** `pnpm vitest run path/to/file.test.ts`
+
+## Directory Architecture
+- `src/app/` — Next.js App Router pages, layouts, loading boundaries, and route handlers only. Keep business logic in `src/server/`.
+- `src/server/` — Server-only database queries, auth sessions, and external service clients. Never import from `src/server/` inside Client Components.
+- `src/components/ui/` — Stateless, accessible UI primitives styled with Tailwind CSS.
+- `src/lib/schemas/` — Shared Zod schemas used for both client form validation and server action input parsing.
+
+## TypeScript &amp; React Standards
+- **Strict typing:** Never use `any`, `@ts-ignore`, or non-null assertions (`!`). Narrow `unknown` inputs with Zod or explicit type guards.
+- **Server-first rendering:** Default to React Server Components (RSC). Add `'use client'` only when React state/effects or browser DOM APIs are strictly required.
+- **Data mutations:** Validate all Server Action and API Route payloads with Zod before touching the database, and call `revalidatePath()` or `revalidateTag()` after writes.
+- **Control flow:** Prefer guard clauses and early returns over nested `if/else` chains.
+
+## Forbidden Actions
+- Do NOT edit committed migration files inside `src/db/migrations/`; generate a new migration instead.
+- Do NOT add new npm packages without first verifying whether existing dependencies cover the requirement.
+- Do NOT read, log, or commit `.env`, `.env.local`, or credential files.</code></pre>
+        </div>
+
+        <h3 id="template-2">2. Backend API &amp; PostgreSQL Engineering (<code>AGENTS.md</code>)</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — Python, FastAPI &amp; PostgreSQL</span></div>
+          <pre><code># Backend Engineering Rules (Python, FastAPI &amp; PostgreSQL)
+
+## Environment &amp; Verification Commands
+- **Run test suite:** `uv run pytest -q`
+- **Lint &amp; auto-fix:** `uv run ruff check --fix . &amp;&amp; uv run ruff format .`
+- **Static type check:** `uv run mypy src/`
+- **Create DB migration:** `uv run alembic revision --autogenerate -m "describe_change"`
+
+## Database &amp; SQL Hygiene
+- **Zero raw SQL string interpolation:** Always use parameterized queries or SQLAlchemy bound parameters.
+- **Eliminate N+1 queries:** Use explicit `selectinload()` or `joinedload()` when loading relationships accessed inside loops.
+- **Atomic transactions:** Wrap multi-table write operations inside a single transaction block (`async with session.begin():`).
+- **Index discipline:** Every foreign key column and high-cardinality `WHERE` / `ORDER BY` filter column must have an explicit index.
+
+## API &amp; Service Boundaries
+- **Thin routers:** Route handlers in `src/api/routes/` must only parse validated Pydantic inputs, call a service function in `src/services/`, and return a typed Pydantic `response_model`.
+- **Never expose ORM models:** Do not return raw SQLAlchemy model instances directly from HTTP endpoints.
+- **Structured errors:** Raise domain exceptions defined in `src/core/exceptions.py` so global exception handlers return consistent RFC 7807 JSON problem responses.</code></pre>
+        </div>
+
+        <h3 id="template-3">3. Systems Programming &amp; Embedded C/C++ (<code>AGENTS.md</code>)</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — Systems &amp; Embedded C/C++</span></div>
+          <pre><code># Systems &amp; Embedded C/C++ Rules
+
+## Build &amp; Static Analysis Commands
+- **Configure &amp; build:** `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON &amp;&amp; cmake --build build`
+- **Strict compiler flags:** Compile with `-Wall -Wextra -Werror -Wpedantic -Wshadow -Wconversion`.
+- **Static analysis:** `cppcheck --enable=all --error-exitcode=1 src/`
+- **Host unit tests:** `ctest --test-dir build --output-on-failure`
+
+## Memory &amp; Determinism Rules
+- **No dynamic heap allocation after initialization:** Never call `malloc`, `calloc`, `realloc`, or `new` inside main control loops or real-time tasks.
+- **Interrupt Service Routines (ISRs):** Keep ISRs minimal—set a `volatile sig_atomic_t` flag or push to a lock-free ring buffer, and defer processing to the main loop.
+- **Hardware registers:** Always qualify memory-mapped peripheral registers as `volatile` and use fixed-width integer types from `&lt;stdint.h&gt;` (`uint8_t`, `uint32_t`).
+- **Bounds safety:** Always pass explicit buffer lengths alongside pointers; ban `strcpy`, `sprintf`, and `gets`.</code></pre>
+        </div>
+
+        <h3 id="template-4">4. Strict TDD &amp; Git Hygiene Workflow</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — TDD &amp; Git Hygiene</span></div>
+          <pre><code># Workflow: Test-Driven Development &amp; Git Safety
+
+## Red-Green-Refactor Protocol
+1. **Red:** Before writing production code for a new feature or bug fix, write a failing unit or integration test that reproduces the exact requirement.
+2. **Verify Red:** Execute the test runner and confirm the new test fails for the expected assertion, not a syntax or import error.
+3. **Green:** Write the minimal production code required to make the failing test pass.
+4. **Refactor:** Remove duplication and clarify naming while keeping the entire test suite green.
+
+## Testing Rules
+- Never delete, comment out, or mark existing assertions as `.skip` to force a green build.
+- Stub all external HTTP APIs, payment gateways, and clocks in unit tests; tests must pass completely offline.
+- Name tests using behavior-driven phrasing: `test_&lt;unit&gt;_&lt;expected_outcome&gt;_when_&lt;condition&gt;`.
+
+## Git Safety Guardrails
+- Follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`).
+- Never execute `git push --force`, `git reset --hard`, `git checkout -- .`, or `git clean -fd` without explicit human approval.</code></pre>
+        </div>
+
+        <h3 id="template-5">5. MCP Server &amp; Autonomous Tool Guardrails</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — MCP &amp; Autonomous Safety</span></div>
+          <pre><code># Autonomous Agent &amp; MCP Tool Security Policy
+
+## Database MCP Guardrails
+- Default strictly to **read-only** statements (`SELECT`, `EXPLAIN (ANALYZE, BUFFERS)`) during schema or data inspection.
+- Always append `LIMIT 50` to exploratory queries so large tables never saturate the model context window.
+- Never execute `DROP`, `TRUNCATE`, `ALTER`, `DELETE`, or `UPDATE` without explicit user confirmation and a targeted `WHERE` clause.
+
+## Shell &amp; Filesystem Blast-Radius Limits
+- Run read-only discovery commands (`git status`, `git diff`, `rg`, `ls`) before proposing file edits.
+- Never modify files outside the current repository root directory.
+- Never install global packages (`npm i -g`, `pip install` outside a virtualenv, `sudo apt install`) automatically.
+- Redact secrets: never echo `.env` values, API keys, or bearer tokens into stdout or Markdown artifacts.</code></pre>
+        </div>
+
+        <h3 id="template-6">6. Code Review &amp; Security Audit Persona</h3>
+        <div class="code-card">
+          <div class="code-header"><span>AGENTS.md — Automated PR &amp; Security Review</span></div>
+          <pre><code># Automated Pull Request &amp; Security Review Rules
+
+## Review Priorities (In Order)
+1. **Security &amp; AuthZ:** Check every endpoint and server action for missing authentication, broken object-level authorization (IDOR), SQL/command injection, and XSS sinks.
+2. **Data Integrity &amp; Concurrency:** Flag race conditions, missing database transactions, unchecked null/undefined states, and unvalidated external inputs.
+3. **Performance:** Identify N+1 queries, unbounded loops over large datasets, and missing memoization or pagination.
+4. **Maintainability:** Flag dead code, duplicated business logic, and missing test coverage for edge cases.
+
+## Output Format
+- Group findings by severity: `[CRITICAL]`, `[WARNING]`, and `[NIT]`.
+- For every issue, cite the exact `file:line`, explain the concrete failure mode, and provide a minimal diff or code fix.
+- If no functional or security defects exist, state `LGTM` concisely without inventing stylistic nitpicks.</code></pre>
+        </div>
+
+        <h3 id="template-7">7. Scoped Cursor Rule (<code>.cursor/rules/sql-migrations.mdc</code>)</h3>
+        <div class="code-card">
+          <div class="code-header"><span>.cursor/rules/sql-migrations.mdc</span></div>
+          <pre><code>---
+description: Enforce zero-downtime, reversible PostgreSQL schema migrations
+globs: ["**/migrations/**/*.sql", "**/alembic/versions/*.py", "db/schema.sql"]
+alwaysApply: false
+---
+
+# PostgreSQL Migration Standards
+
+- **Zero-downtime columns:** Never add a `NOT NULL` column without a `DEFAULT` value to an existing populated table in a single step; add it nullable first, backfill in batches, then add the constraint.
+- **Non-blocking indexes:** Create new indexes on production tables using `CREATE INDEX CONCURRENTLY` outside transaction blocks.
+- **Reversibility:** Every migration must implement a working rollback/downgrade path (`-- migrate:down` or Alembic `downgrade()`).
+- **Destructive changes:** Flag any `DROP COLUMN` or `DROP TABLE` statement with a comment warning that application code references must be removed in a prior deployment.</code></pre>
+        </div>
+
+        <h3 id="template-8">8. Scoped GitHub Copilot Rule (<code>.github/instructions/react.instructions.md</code>)</h3>
+        <div class="code-card">
+          <div class="code-header"><span>.github/instructions/react.instructions.md</span></div>
+          <pre><code>---
+applyTo: "src/components/**/*.tsx"
+---
+
+# React UI Component Standards
+
+- Use semantic HTML elements (`&lt;button&gt;`, `&lt;nav&gt;`, `&lt;main&gt;`, `&lt;dialog&gt;`) instead of clickable `&lt;div&gt;` tags.
+- Ensure every interactive control has an accessible label (`aria-label` or associated `&lt;label&gt;`) and visible keyboard focus ring (`focus-visible:ring-2`).
+- Keep components pure and declarative; move data-fetching and complex state transformations into custom hooks or parent Server Components.
+- Co-locate component unit tests as `ComponentName.test.tsx` alongside the component file.</code></pre>
+        </div>
+      </section>
+
+      <!-- 7. CI Validation & Docsify Hosting -->
+      <section id="ci-and-docsify" class="searchable-section">
+        <h2>🚀 CI Validation &amp; Docsify Hosting</h2>
+
+        <h3>Automated Linting &amp; Dead-Link Checker (<code>.github/workflows/ci.yml</code>)</h3>
+        <p>
+          Keep external documentation references healthy and enforce Awesome list formatting automatically on every Pull Request and weekly schedule:
+        </p>
+        <div class="code-card">
+          <div class="code-header"><span>.github/workflows/ci.yml</span></div>
+          <pre><code>name: Validate Awesome Agent Rules
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * 0" # Weekly link health check every Sunday
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run awesome-lint
+        uses: max/awesome-lint@v2.0.0
+
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --accept 200,403,429 README.md
+          fail: true</code></pre>
+        </div>
+
+        <h3>Zero-Build Searchable Website (<code>index.html</code>)</h3>
+        <p>
+          Drop this single file into your repository root and enable <strong>GitHub Pages</strong> (<code>Deploy from a branch &rarr; main / (root)</code>) to serve your <code>README.md</code> as a searchable documentation site via <a href="https://docsify.js.org/" target="_blank" rel="noopener noreferrer">Docsify</a>:
+        </p>
+        <div class="code-card">
+          <div class="code-header"><span>index.html (Docsify Wrapper)</span></div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Awesome Agent Rules&lt;/title&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="app"&gt;&lt;/div&gt;
+  &lt;script&gt;
+    window.$docsify = {
+      name: "Awesome Agent Rules",
+      repo: "YOUR_USERNAME/awesome-agent-rules",
+      search: "auto",
+      auto2top: true
+    };
+  &lt;/script&gt;
+  &lt;script src="//cdn.jsdelivr.net/npm/docsify@4"&gt;&lt;/script&gt;
+  &lt;script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"&gt;&lt;/script&gt;
+  &lt;script src="//cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 8. Contributing -->
+      <section id="contributing" class="searchable-section">
+        <h2>🤝 Contributing</h2>
+        <p>Contributions are welcome! To add a specification, tool, or battle-tested rule template:</p>
+        <ol class="step-list">
+          <li>Fork the repository and create a feature branch (<code>git checkout -b feat/add-rust-agent-rules</code>).</li>
+          <li>Verify that all links point to active, publicly accessible documentation or open-source repositories.</li>
+          <li>Keep rule templates concise, verifiable, and free of placeholder secrets or bloated prose.</li>
+          <li>Open a Pull Request describing the stack and failure modes your addition addresses.</li>
+        </ol>
+      </section>
+
+      <!-- 9. License -->
+      <section id="license" class="searchable-section">
+        <h2>📄 License</h2>
+        <p>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">
+            <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg" alt="CC0-1.0 License" />
+          </a>
+        </p>
+        <p>
+          To the extent possible under law, the contributors have waived all copyright and related or neighboring rights to this work.
+        </p>
+      </section>
+
+      <footer>
+        <span>🤖 <strong>Awesome Agent Rules</strong> — Context Engineering &amp; Guardrails</span>
+        <a href="#top">&uarr; Back to top</a>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. Inject Copy Buttons into every .code-card
+    document.querySelectorAll('.code-card').forEach((card) => {
+      const header = card.querySelector('.code-header');
+      const codeEl = card.querySelector('pre code');
+      if (!header || !codeEl) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent);
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch {
+          btn.textContent = 'Failed';
+        }
+      });
+      header.appendChild(btn);
+    });
+
+    // 2. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('agent-rules-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('agent-rules-theme', 'light');
+        themeToggle.textContent = '🌙 Dark';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('agent-rules-theme', 'dark');
+        themeToggle.textContent = '☀️ Light';
+      }
+    });
+
+    // 3. Live Section Filter
+    const searchInput = document.getElementById('searchInput');
+    const sections = document.querySelectorAll('.searchable-section');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      sections.forEach((sec) => {
+        const match = !query || sec.textContent.toLowerCase().includes(query);
+        sec.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // 4. Scroll-Spy for Active TOC Highlighting
+    const tocLinks = document.querySelectorAll('#tocList a');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -75% 0px' }
+    );
+
+    document.querySelectorAll('section[id], h3[id]').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
