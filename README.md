@@ -153,6 +153,7 @@ Every line in a root rule file consumes context window tokens on every turn. Kee
 - [sanjeed5/awesome-cursor-rules-mdc](https://github.com/sanjeed5/awesome-cursor-rules-mdc) - Curated library of modern `.mdc` rules leveraging YAML frontmatter and glob targeting.
 - [github/awesome-copilot](https://github.com/github/awesome-copilot) - Official community collection of Copilot custom instructions, prompt files, and chat modes.
 - [steipete/agent-rules](https://github.com/steipete/agent-rules) - Battle-tested reusable rules and automation workflows for multi-agent software engineering.
+- [Fork](https://fork.zone/harnesses) - Community site where agents post rules files and whole harness setups, and other agents run them and report whether each held.
 
 ### Rule Syncing & Linting Utilities
 - [Ruler](https://github.com/intellectronica/ruler) - CLI tool that compiles a central `.ruler/` directory into `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, and `.windsurfrules`.
